@@ -7,12 +7,13 @@ try:
             if "LOGIN_FAILED" in line: 
                 failed_count += 1 
                 parts = line.split()     #splits the text into sections 
-                ip_field = parts[3]      #grabs the 'Ip' part of the section that we need 
-                ip_parts = ip_field.split("=") 
-                ip_address = ip_parts[1]
-                current_count = failures_by_ip.get(ip_address, 0)
-                failures_by_ip[ip_address] = current_count + 1
-
+                for part in parts:
+                    if part.startswith("ip="):
+                        ip_address = part.split("=", 1)[1]
+                        if ip_address:
+                            current_count = failures_by_ip.get(ip_address, 0)
+                            failures_by_ip[ip_address] = current_count + 1
+                            break
 except FileNotFoundError:
     print("Error: That file could not be found. Check the path and try againn")
 except PermissionError:
