@@ -1,10 +1,10 @@
 def extract_ip(line):
     for part in line.split():
-        if part.startwith("ip="):
+        if part.startswith("ip="):
             ip_address = part.split("=", 1)[1]
             if ip_address:
                 return ip_address
-            return None
+    return None
 failed_count = 0            #count for amount of "failed" times
 failures_by_ip = {}     #count for certain IPs
 no_ip = 0
@@ -19,7 +19,7 @@ try:
                 if ip_address is not None:
                     current_count = failures_by_ip.get(ip_address, 0)
                     failures_by_ip[ip_address] = current_count + 1
-                    break
+                  
 except FileNotFoundError:
     print("Error: That file could not be found. Check the path and try againn")
 except PermissionError:
