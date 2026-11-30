@@ -1,0 +1,16 @@
+09:00 LOGIN_FAILED user=alex ip=192.0.2.40
+09:01 LOGIN_SUCCESS user=maya ip=192.0.2.10
+09:02 LOGIN_FAILED user=sam ip=192.0.2.20
+09:03 LOGIN_FAILED user=jordan ip=192.0.2.30
+09:04 LOGIN_FAILED user=riley
+09:05 LOGIN_FAILED ip=192.0.2.20 user=sam
+09:06 LOGIN_SUCCESS user=sam ip=192.0.2.20
+09:07 LOGIN_FAILED user=maya ip=192.0.2.10
+09:08 LOGIN_FAILED user=jordan ip=192.0.2.30
+09:09 LOGIN_FAILED user=casey ip=192.0.2.20
+09:10 LOGIN_FAILED user=taylor ip=
+09:11 LOGIN_FAILED user=jordan ip=192.0.2.30
+09:12 LOGIN_SUCCESS user=alex ip=192.0.2.40
+09:13 LOGIN_FAILED user=sam ip=192.0.2.20
+09:14 LOGIN_FAILED user=maya ip=192.0.2.10
+09:15 LOGIN_FAILED user=casey ip=192.0.2.20
