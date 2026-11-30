@@ -1,3 +1,10 @@
+def extract_ip(line):
+    for part in line.spilt():
+        if part.startwith("ip="):
+            ip_address = part.split("=", 1)[1]
+            if ip_address:
+                return ip_address
+            return None
 failed_count = 0            #count for amount of "failed" times
 failures_by_ip = {}     #count for certain IPs
 no_ip = 0
@@ -7,14 +14,12 @@ try:
         for line in file:       #for loop that'll go thru each line and check for "failed"
             if "LOGIN_FAILED" in line: 
                 failed_count += 1 
-                parts = line.split()     #splits the text into sections 
-                for part in parts:
-                    if part.startswith("ip="):
-                        ip_address = part.split("=", 1)[1]
-                        if ip_address:
-                            current_count = failures_by_ip.get(ip_address, 0)
-                            failures_by_ip[ip_address] = current_count + 1
-                            break
+                ip_address = extract_ip(line)
+
+                if ip_address is not None:
+                    current_count = failures_by_ip.get(ip_address, 0)
+                    failures_by_ip[ip_address] = current_count + 1
+                    break
 except FileNotFoundError:
     print("Error: That file could not be found. Check the path and try againn")
 except PermissionError:
@@ -29,5 +34,5 @@ else:
 
     sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True)
 
-    for ip, count in failures_by_ip.items(): # .items() allows for the loop to grab 'ip', and 'count'" 
+    for ip, count in sorted_ips: # sorted_ips() grabs the ips after sorting them from most to least amount of attempts 
         print(ip, count)
