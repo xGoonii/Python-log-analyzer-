@@ -21,7 +21,7 @@ try:
                     failures_by_ip[ip_address] = current_count + 1
                   
 except FileNotFoundError:
-    print("Error: That file could not be found. Check the path and try againn")
+    print("Error: That file could not be found. Check the path and try again")
 except PermissionError:
     print("Error: You do not have permission to read this file.")
 else:
