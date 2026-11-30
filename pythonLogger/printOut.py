@@ -1,5 +1,5 @@
 def extract_ip(line):
-    for part in line.spilt():
+    for part in line.split():
         if part.startwith("ip="):
             ip_address = part.split("=", 1)[1]
             if ip_address:
