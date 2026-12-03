@@ -16,4 +16,5 @@ The program will take in log data line by line, checking each event it will look
 - The terminal will then ask the user to enter the file name.
 - The output will then run you a quick report on the filed logs.
 
-The result of the report will tell you how many logins were 
+The result of the report will tell you how many logins FAILED, how many logs DIDN'T have ips to log, and 
+also have it your ips that were logged as well as the amount of times that certain ip failed.(numbered from greatest to least about of failed attempts)
