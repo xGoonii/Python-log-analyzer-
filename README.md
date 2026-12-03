@@ -19,3 +19,6 @@ The program will take in log data line by line, checking each event it will look
 
 The result of the report will tell you how many logins FAILED, how many logs DIDN'T have ips to log, and 
 also have it your ips that were logged as well as the amount of times that certain ip failed.(numbered from greatest to least amount of failed attempts)
+
+
+*still an ongoing project and will add more features*
