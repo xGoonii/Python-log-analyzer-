@@ -12,9 +12,10 @@ The program will take in log data line by line, checking each event it will look
 >10:02 LOGIN_FAILED user=jordan ip=192.0.2.30
 
 - Once you confirm that the format is correct, you will run the LOGGER.
-- The file must be in the same file as the LOGGER.
+- The file must be in the same folder as the LOGGER.
 - The terminal will then ask the user to enter the file name.
-- The output will then run you a quick report on the filed logs.
+- during the scanning process the program will run through the log line by line.
+- The output will then run you a quick report on the scanned logs.
 
 The result of the report will tell you how many logins FAILED, how many logs DIDN'T have ips to log, and 
-also have it your ips that were logged as well as the amount of times that certain ip failed.(numbered from greatest to least about of failed attempts)
+also have it your ips that were logged as well as the amount of times that certain ip failed.(numbered from greatest to least amount of failed attempts)
