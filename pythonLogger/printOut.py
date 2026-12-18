@@ -27,6 +27,8 @@ def classify_attempts(count):
         return "CRITICAL"
         
 def main():
+        missing_ip = 0
+        invalid_ip = 0
         failed_count = 0            #count for amount of "failed" times
         failures_by_ip = {}     #count for certain IPs
         file_path = input("Enter the path to your file: ").strip()
@@ -37,11 +39,14 @@ def main():
                     if "LOGIN_FAILED" in line: 
                         failed_count += 1 
                         ip_address = extract_ip(line)
-
-                        if ip_address is not None:
+                        if ip_address is None:
+                            missing_ip += 1
+                        elif validate_ip(ip_address):
                             current_count = failures_by_ip.get(ip_address, 0)
-                            failures_by_ip[ip_address] = current_count + 1
-                        
+                            failures_by_ip[ip_address] = current_count + 1 
+                        else:
+                            invalid_ip += 1
+
         except FileNotFoundError: 
             print("Error: That file could not be found. Check the path and try again")
         except PermissionError:
