@@ -53,12 +53,13 @@ def main():
             print("Error: You do not have permission to read this file.")
         else:
             with_ip = sum(failures_by_ip.values()) # adding all the logs with or without ips 
-            no_ip = failed_count - with_ip # subtracts logs with ip from total failed logs to get logs without ip 
 
         print(f"=" * 8, "LOGIN ANALYSIS REPORT", "=" * 8)
 
         print(f"\nTotal failed logins: {failed_count}") # prints TOTAL failed logs
-        print(f"Failed logins without ip: {no_ip} \n") # prints out log WITH ip 
+        print(f"Failed logins with valid IP: {with_ip}")
+        print(f"Failed logins with invalid IP: {invalid_ip}")
+        print(f"Failed logins without IP: {missing_ip} \n") # prints out log WITH ip 
 
         sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True) # sorts ips in decending order 
 
