@@ -48,7 +48,7 @@ def main():
         sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True) # sorts ips in decending order 
 
         print(f"{'IP Address':<15} {'Attempts':<15} {'Severity':<15}")
-        print(f"-" * 39)
+        print(f"-" * 40)
 
         for ip, count in sorted_ips: # for loop to read logs with ip 
             severity = classify_attempts(count)
