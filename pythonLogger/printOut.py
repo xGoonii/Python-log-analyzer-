@@ -19,7 +19,8 @@ def classify_attempts(count):
 def main():
         failed_count = 0            #count for amount of "failed" times
         failures_by_ip = {}     #count for certain IPs
-        file_path = input("Enter the path to your file ").strip()
+        file_path = input("Enter the path to your file: ").strip()
+        print("\n")
         try: 
             with open(file_path, "r", encoding="utf-8") as file:
                 for line in file:       #for loop that'll go thru each line and check for "failed"
@@ -39,14 +40,18 @@ def main():
             with_ip = sum(failures_by_ip.values()) # adding all the logs with or without ips 
             no_ip = failed_count - with_ip # subtracts logs with ip from total failed logs to get logs without ip 
 
+        print(f"=" * 8, "LOGIN ANALYSIS REPORT", "=" * 8)
 
         print(f"\nTotal failed logins: {failed_count}") # prints TOTAL failed logs
         print(f"Failed logins without ip: {no_ip} \n") # prints out log WITH ip 
 
         sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True) # sorts ips in decending order 
 
+        print(f"{'IP Address':<15} {'Attempts':<15} {'Severity':<15}")
+        print(f"-" * 39)
+
         for ip, count in sorted_ips: # for loop to read logs with ip 
             severity = classify_attempts(count)
-            print(ip, count, severity)
+            print(f"{ip:<15} {count:<15} {severity:<15}")
 if __name__ == "__main__":
     main()
