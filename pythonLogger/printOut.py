@@ -1,3 +1,5 @@
+import ipaddress
+
 def extract_ip(line): #extract function to grab the log file 
     for part in line.split():
         if part.startswith("ip="):
@@ -5,6 +7,14 @@ def extract_ip(line): #extract function to grab the log file
             if ip_address:
                 return ip_address
     return None
+
+def validate_ip(ip_address):
+    try: 
+        ipaddress.ip_address(ip_address)
+        return True
+    except ValueError:
+        return False 
+
 
 def classify_attempts(count):
     if count < 5:
