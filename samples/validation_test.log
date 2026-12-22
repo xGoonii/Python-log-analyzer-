@@ -1,0 +1,15 @@
+09:01 LOGIN_FAILED user=admin ip=192.0.2.10
+09:02 LOGIN_FAILED user=sam ip=192.0.2.10
+09:03 LOGIN_FAILED user=julio ip=999.999.999.999
+09:04 LOGIN_SUCCESS user=admin ip=192.0.2.10
+09:05 LOGIN_FAILED user=root ip=hello
+09:06 LOGIN_FAILED user=guest
+09:07 LOGIN_FAILED user=admin ip=2001:db8::1
+09:08 LOGIN_FAILED user=sam ip=192.0.2.20
+09:09 LOGIN_FAILED user=root ip=
+09:10 LOGIN_FAILED user=admin ip=192.0.2.10
+09:11 LOGOUT user=sam ip=192.0.2.20
+09:12 LOGIN_FAILED user=guest ip=256.300.1.5
+09:13 LOGIN_FAILED user=root ip=2001:db8::1
+09:14 LOGIN_FAILED user=admin ip=192.0.2.10
+09:15 LOGIN_FAILED user=sam ip=192.0.2.10
