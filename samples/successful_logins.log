@@ -1,0 +1,10 @@
+09:01 LOGIN_SUCCESS user=admin ip=192.0.2.10
+09:02 LOGIN_SUCCESS user=sam ip=192.0.2.20
+09:03 LOGIN_SUCCESS user=julio ip=192.0.2.30
+09:04 LOGIN_SUCCESS user=root ip=192.0.2.40
+09:05 LOGIN_SUCCESS user=guest ip=192.0.2.50
+09:06 LOGIN_SUCCESS user=sam ip=2001:db8::1
+09:07 LOGIN_SUCCESS user=admin ip=192.0.2.10
+09:08 LOGIN_SUCCESS user=guest ip=invalid
+09:09 LOGIN_SUCCESS user=root
+09:10 LOGIN_SUCCESS user=julio ip=

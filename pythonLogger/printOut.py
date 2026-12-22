@@ -52,24 +52,21 @@ def main():
         except PermissionError:
             print("Error: You do not have permission to read this file.")
         else:
-            with_ip = sum(failures_by_ip.values()) # adding all the logs with or without ips 
-            unique_ips = len(failures_by_ip) 
-
-        print(f"=" * 8, "LOGIN ANALYSIS REPORT", "=" * 8)
-
-        print(f"\nTotal failed logins: {failed_count}") # prints TOTAL failed logs
-        print(f"Failed logins with valid IP: {with_ip}")
-        print(f"Failed logins with invalid IP: {invalid_ip}")
-        print(f"Failed logins without IP: {missing_ip} \n") # prints out log WITH ip 
-        print(f"Unique IP Addresses: {unique_ips} \n")
-
-        sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True) # sorts ips in decending order 
-
-        print(f"{'IP Address':<15} {'Attempts':<15} {'Severity':<15}")
-        print(f"-" * 40)
-
-        for ip, count in sorted_ips: # for loop to read logs with ip 
-            severity = classify_attempts(count)
-            print(f"{ip:<15} {count:<15} {severity:<15}")
+                with_ip = sum(failures_by_ip.values()) # adding all the logs with or without ips 
+                unique_ips = len(failures_by_ip) 
+                
+                print(f"=" * 8, "LOGIN ANALYSIS REPORT", "=" * 8)
+                print(f"\nTotal failed logins: {failed_count}") # prints TOTAL failed logs
+                print(f"Failed logins with valid IP: {with_ip}")
+                print(f"Failed logins with invalid IP: {invalid_ip}")
+                print(f"Failed logins without IP: {missing_ip}") # prints out log WITH ip 
+                print(f"Unique IP Addresses: {unique_ips} \n")
+                sorted_ips = sorted(failures_by_ip.items(), key =lambda pair: pair[1],reverse=True) # sorts ips in decending order 
+                print(f"{'IP Address':<15} {'Attempts':<15} {'Severity':<15}")
+                print(f"-" * 40)
+                
+                for ip, count in sorted_ips: # for loop to read logs with ip 
+                    severity = classify_attempts(count)
+                    print(f"{ip:<15} {count:<15} {severity:<15}")
 if __name__ == "__main__":
     main()
